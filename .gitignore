@@ -1,0 +1,7 @@
+# Only the installer and its texts belong here. Never code, programs or memories.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSES.txt
+!install.ps1
