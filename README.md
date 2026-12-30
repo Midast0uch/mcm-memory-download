@@ -1,40 +1,37 @@
-# MCM Memory
+# MCM · Model Context Memory
 
-One lasting memory for all your AI agents, for any kind of work. Explain your project once, and every new chat knows where you stopped.
+Keep project decisions, files and handoffs available across chats and compatible AI apps. MCM runs locally and stores each project’s memory in its own `.mcm` folder.
 
-**Early test version 0.10.1, for Windows.** A Mac version is on its way.
+## Install 0.10.6
 
-## Install
+Close your AI apps. Choose the command for your computer. Each installer checks the program’s SHA-256 before running setup. Review the [Windows installer](install.ps1) or [Mac installer](install.sh) first.
 
-Open PowerShell and paste this line:
+### Windows x64 · PowerShell
 
 ```powershell
 irm https://raw.githubusercontent.com/Midast0uch/mcm-memory-download/main/install.ps1 | iex
 ```
 
-Then close your AI apps and open them again. In Codex, type `/hooks` once and trust the two `mcm-memory` entries.
+### Mac with Apple silicon · Terminal
 
-It connects the apps it finds: Claude Code (also in the Code tab of the Claude app), Codex, Cursor, VS Code, Gemini CLI and OpenCode.
+```sh
+curl -fsSL https://raw.githubusercontent.com/Midast0uch/mcm-memory-download/main/install.sh | bash
+```
 
-## Or let your agent do it
+Windows builds are unsigned and the Mac build isn’t notarized. If your system blocks MCM, stop and check for a signed release.
 
-> Install MCM Memory for me. It is a memory for AI agents. In PowerShell, run:
-> `irm https://raw.githubusercontent.com/Midast0uch/mcm-memory-download/main/install.ps1 | iex`
-> It should end with "Memory works." and "Installed." Tell me which apps it connected. If a line shows [!!], show it to me and stop.
-> Then remind me to restart my AI apps, and in Codex to type /hooks once and trust the two mcm-memory entries.
+## Check your first project
 
-## Try it
+Wait for “Memory works.” and “Installed.” Reopen your apps and a fresh terminal. Run `mcm doctor` in the project folder. In Codex, review the MCM entries in `/hooks`.
 
-Open a project and tell your agent: "We launch in May. Remember that." Start a new chat and ask: "When do we launch?"
+Ask your assistant to remember “We launch Tuesday because support is on duty.” Start a new chat in that project and ask when you launch and why. Run `mcm view` to explore the project.
 
-## Good to know
+## Your data
 
-- Your memory starts empty and stays on your computer, in a folder `.mcm` in each project. MCM Memory uploads nothing. What your agent
-  looks up becomes part of your chat, so your AI provider sees that part.
-- Each project has its own memory. It is made the first time an agent works there.
-- `mcm-memory view` in a project folder shows its memory as a map. `mcm-memory doctor` checks that everything works.
-- `mcm-memory uninstall` disconnects your apps. Your memories stay until you delete them.
-- Settings files of your apps are copied before their first change (`.before-mcm`).
-- The program is not signed yet. The installer compares it with a fingerprint (SHA-256) before it runs it.
+MCM keeps memory on your computer. Anything your assistant retrieves can become part of the chat your AI provider receives. Back up your settings and project memories before upgrading. To roll back, restore the backups before running older setup.
 
-It contains work of others, see [LICENSES.txt](LICENSES.txt).
+- `mcm update` checks for and installs an available update.
+- `mcm uninstall` disconnects your apps and keeps your memories.
+- The original `mcm-memory` command still works.
+
+[Releases and checksums](https://github.com/Midast0uch/mcm-memory-download/releases) · [Licenses](LICENSES.txt)
